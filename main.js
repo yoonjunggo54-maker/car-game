@@ -132,6 +132,7 @@ const Game = {
 
     if (this.state === 'playing') {
       PlayerCar.update(dt, this.isGas, this.isBrake);
+      SoundSystem.updateEngine(PlayerCar.speed, true); 
       GameScene.update(PlayerCar.speed, dt);
       TrafficSystem.update(dt, PlayerCar.speed);
 
