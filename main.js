@@ -36,6 +36,7 @@ const Game = {
   },
 
   startGame() {
+    SoundSystem.init();
     this.state = 'playing';
     this.score = 0;
     this.isGas = false;
