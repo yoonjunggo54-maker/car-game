@@ -52,6 +52,8 @@ const Game = {
   },
 
   endGame() {
+    SoundSystem.playCrash();          
+    SoundSystem.updateEngine(0, false); 
     this.state = 'gameover';
     const finalInt = Math.floor(this.score);
     if (finalInt > this.bestScore) {
@@ -73,10 +75,12 @@ const Game = {
     const onLeft = (e) => {
       e.preventDefault();
       if (this.state === 'playing') PlayerCar.moveLeft();
+      SoundSystem.playShift();
     };
     const onRight = (e) => {
       e.preventDefault();
       if (this.state === 'playing') PlayerCar.moveRight();
+      SoundSystem.playShift();
     };
     this.ui.btnLeft.addEventListener('touchstart', onLeft, { passive: false });
     this.ui.btnLeft.addEventListener('mousedown', onLeft);
