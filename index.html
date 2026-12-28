@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Realistic 3D Sunset Drive</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Three.js CDN -->
+  <script src="https://unpkg.com/three@0.150.1/build/three.min.js"></script>
+</head>
+<body>
+  <!-- 3D ဂိမ်းမြင်ကွင်း (Canvas ထည့်မယ့်နေရာ) -->
+  <div id="game-container"></div>
+
+  <!-- အပေါ်ပိုင်း HUD (Score & Speed) -->
+  <div id="hud" class="hidden">
+    <div class="glass-pill">
+      <span class="label">SCORE</span>
+      <span id="score-val" class="value">0</span>
+    </div>
+    <div class="glass-pill">
+      <span class="label">KM/H</span>
+      <span id="speed-val" class="value">0</span>
+    </div>
+  </div>
+
+  <!-- ဂိမ်းစတင်ရန် Start Screen -->
+  <div id="start-screen" class="overlay">
+    <div class="glass-card">
+      <h1>SUNSET DRIVE</h1>
+      <p>3D Highway Dodge</p>
+      <button id="start-btn" class="primary-btn">စတင်မည် · PLAY</button>
+    </div>
+  </div>
+
+  <!-- ဂိမ်းရှုံးလျှင်ပေါ်မည့် Game Over Screen -->
+  <div id="gameover-screen" class="overlay hidden">
+    <div class="glass-card">
+      <h2>CRASHED!</h2>
+      <p>Score: <span id="final-score">0</span></p>
+      <p class="best">Best: <span id="best-score">0</span></p>
+      <button id="retry-btn" class="primary-btn">ပြန်စမယ် · RETRY</button>
+    </div>
+  </div>
+
+  <!-- ဖုန်းဖြင့် ထိန်းချုပ်ရန် Touch Controls -->
+  <div id="controls" class="hidden">
+    <div class="steer-group">
+      <button id="btn-left" class="touch-btn" aria-label="Left">◀</button>
+      <button id="btn-right" class="touch-btn" aria-label="Right">▶</button>
+    </div>
+    <div class="pedal-group">
+      <button id="btn-brake" class="touch-btn pedal brake" aria-label="Brake">STOP</button>
+      <button id="btn-gas" class="touch-btn pedal gas" aria-label="Gas">GAS</button>
+    </div>
+  </div>
+
+  <!-- JS အပိုင်းများကို အစီအစဉ်အတိုင်း ချိတ်ဆက်ထားသည် -->
+  <script src="scene.js"></script>
+  <script src="car.js"></script>
+  <script src="traffic.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
